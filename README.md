@@ -1,35 +1,36 @@
 # zpath
 
-Gerencie as pastas do `PATH` no **zsh** com uma interface gráfica bonita — sem editar o `~/.zshrc` na mão.
+![Rust](https://img.shields.io/badge/Rust-2021-orange?logo=rust)
+![egui](https://img.shields.io/badge/GUI-eframe%2Fegui-blue)
+![Linux](https://img.shields.io/badge/Linux-zsh-lightgrey?logo=linux)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-Você escolhe uma pasta (`~/go/bin`, `~/flutter/bin`, `~/.nvm/versions/node/v20.11.1/bin`…) e o zpath cuida do resto.
+Um configurador simples para gerenciar as pastas do `PATH` no **zsh**, com interface gráfica e linha de comando.
 
-```
-╭──────────────────────────────────────────────╮
-│ +              zpath                    ☰  ⊗ │
-│            Pastas do PATH                    │
-├──────────────────────────────────────────────┤
-│ Pastas no PATH                               │
-│ A primeira pasta ativa tem prioridade.       │
-│ ╭──────────────────────────────────────────╮ │
-│ │ ⠿  Go                           (━━●)  ⋮ │ │
-│ │    ~/go/bin                              │ │
-│ ├──────────────────────────────────────────┤ │
-│ │ ⠿  Node.js 22                   (━━●)  ⋮ │ │
-│ │    ~/.nvm/versions/node/v22.11.0/bin     │ │
-│ ├──────────────────────────────────────────┤ │
-│ │ ⠿  Deno                      ⚠  (━━●)  ⋮ │ │
-│ │    Pasta não encontrada · ~/.deno/bin    │ │
-│ ╰──────────────────────────────────────────╯ │
-│                                              │
-│ Sugestões                                    │
-│ Pastas encontradas neste computador.         │
-│ ╭──────────────────────────────────────────╮ │
-│ │ Rust (cargo)                [Adicionar]  │ │
-│ │ ~/.cargo/bin                             │ │
-│ ╰──────────────────────────────────────────╯ │
-╰──────────────────────────────────────────────╯
-```
+<p align="center">
+  <img src="docs/screenshot-dark.png" alt="zpath no tema escuro" width="45%">
+  &nbsp;
+  <img src="docs/screenshot-light.png" alt="zpath no tema claro" width="45%">
+</p>
+
+## Por que este projeto existe
+
+Toda vez que eu instalava uma ferramenta nova (Go, Flutter, Node pelo nvm, Android SDK, Bun…), era o mesmo ritual: abrir o `~/.zshrc` e escrever mais um `export PATH=...`. Depois era lembrar de rodar `source`, conferir se não tinha duplicado nada e, meses depois, descobrir linhas apontando para pastas que nem existiam mais.
+
+Eu não gostava de ficar configurando isso na mão, então fiz o **zpath**: você escolhe a pasta e ele coloca no `PATH`. Para ativar, desativar, mudar a prioridade ou remover, basta um clique, sem abrir editor nenhum.
+
+Ele também procura sozinho as pastas comuns que existem na máquina e sugere adicionar. Avisa quando uma pasta sumiu ou não tem executáveis. E os terminais que já estão abertos se atualizam sozinhos, sem `source`.
+
+## Destaques técnicos
+
+- **Rust** com `eframe`/`egui`. A interface segue o visual GNOME/libadwaita, com barra de título própria, ícones desenhados, arrastar para reordenar e temas claro e escuro.
+- **Mexe pouco no sistema:** o `~/.zshrc` ganha uma única linha, com backup. Tudo o mais fica num arquivo gerado (`~/.config/zpath/paths.zsh`), escrito de forma atômica.
+- **Recarga automática:** um hook `precmd` do zsh detecta mudanças no arquivo e atualiza o `PATH` dos terminais abertos. Desativar ou remover uma pasta também vale, porque o script desfaz o que ele mesmo adicionou.
+- **CLI e GUI no mesmo binário,** com `clap`. Erros são tratados com `anyhow`, sem `unwrap` em código de produção.
+- **Testes:**
+  - unitários: geração do script, integração com o `.zshrc` e expansão de `~` e `$HOME`
+  - de integração: rodam um **zsh real** para validar ordem, deduplicação e recarga
+- **Instalação nativa:** `zpath install` coloca binário, ícone SVG e atalho `.desktop` no menu de aplicativos.
 
 ## Como funciona
 
@@ -81,7 +82,7 @@ A única vez em que é preciso rodar `source ~/.zshrc`, ou abrir um terminal nov
 Requisitos: Rust estável (`rustup`) e as bibliotecas gráficas comuns do desktop. No Pop!_OS elas já vêm instaladas.
 
 ```console
-$ git clone <repo> zpath && cd zpath
+$ git clone https://github.com/joeltonmoura/zpath.git && cd zpath
 $ make install
     Finished `release` profile [optimized] target(s) in 1m 12s
 target/release/zpath install

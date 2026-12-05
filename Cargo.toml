@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2021"
 description = "Gerencie as pastas do PATH no zsh"
 license = "MIT"
+repository = "https://github.com/joeltonmoura/zpath"
+readme = "README.md"
 
 [dependencies]
 anyhow = "1.0.105"
