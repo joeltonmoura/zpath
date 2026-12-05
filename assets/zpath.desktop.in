@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=zpath
+GenericName=Gerenciador de PATH
+Comment=Gerencie o PATH do zsh
+Exec={{EXEC}}
+Icon=zpath
+Terminal=false
+Categories=Development;Utility;
+Keywords=path;zsh;shell;terminal;env;
+StartupNotify=true
+StartupWMClass=zpath

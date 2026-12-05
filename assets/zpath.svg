@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2d36"/>
+      <stop offset="1" stop-color="#16181d"/>
+    </linearGradient>
+    <linearGradient id="z" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a3c"/>
+      <stop offset="1" stop-color="#e8541e"/>
+    </linearGradient>
+  </defs>
+  <!-- fundo: quadrado arredondado -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#bg)"/>
+  <rect x="8.5" y="8.5" width="111" height="111" rx="25.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <!-- "Z" desenhado como um caminho: começa num ponto e termina numa seta -->
+  <path d="M34 40 H86 L42 88 H82"
+        fill="none" stroke="url(#z)" stroke-width="12"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ponto de origem do caminho -->
+  <circle cx="34" cy="40" r="9" fill="#ff9a3c"/>
+  <circle cx="34" cy="40" r="3.5" fill="#16181d"/>
+  <!-- ponta da seta -->
+  <path d="M80 74 L98 88 L80 102 Z" fill="#e8541e" stroke="#e8541e" stroke-width="4" stroke-linejoin="round"/>
+</svg>
